@@ -25,6 +25,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
 h1{font-size:clamp(2.6rem,7.2vw,5.4rem);font-weight:800}
+.h1-kw{display:block;font-family:Inter,sans-serif;font-size:clamp(.82rem,1.6vw,.98rem);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brand2,#7fb2e5);line-height:1.4;margin-bottom:14px}
 h2{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:700}
 h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
 .grad{background:linear-gradient(100deg,#fff 0%,var(--brand2) 45%,var(--brand) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}

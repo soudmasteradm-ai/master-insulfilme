@@ -219,7 +219,7 @@
     casa: function () { return MODE === "casa"
       ? "Sim! 🏠 Vamos até o local para <b>medir, mostrar as amostras e aplicar</b>, em Aparecida de Goiânia e região, com horário marcado."
       : "Sim! 🏠 Fazemos <b>atendimento domiciliar</b> em Aparecida de Goiânia e região, com horário marcado. Me fala o serviço que já monto seu pedido."; },
-    local: function () { return "📍 Ficamos na <b>Rua Jamunda com Itu, Vila Brasília</b>, Aparecida de Goiânia – GO (CEP 74905-430). Também vamos até você."; },
+    local: function () { return "📍 Ficamos na <b>Rua Itu, Qd. 80 - Lt. 2-A - Vila Brasília</b> (esquina com a Rua Jamunda), Aparecida de Goiânia – GO (CEP 74905-430). Seg. a sex. das 8h às 18h e sáb. das 8h às 12h. Também vamos até você."; },
     pelicula: function () { return MODE === "casa"
       ? "Trabalhamos com películas de <b>controle solar, privacidade (espelhada), jateada, segurança e proteção UV</b>, e somos aplicadores autorizados <b>Windowblue</b>. Levamos amostras para você escolher no seu vidro. Quer um orçamento?"
       : "Somos <b>aplicadores autorizados Windowblue e Window Premium</b>. A Windowblue incolor no para-brisa tem bloqueio térmico de <b>90%</b> e de <b>80% dos raios UV</b>. Também temos a película profissional <b>G20</b>, com 4 anos de garantia. Quer um orçamento para o seu carro?"; },

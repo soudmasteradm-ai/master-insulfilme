@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mastersoundofc.com.br/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://mastersoundofc.com.br/reel-01.webp</image:loc></image:image>
@@ -12,9 +12,37 @@
   </url>
   <url>
     <loc>https://mastersoundofc.com.br/residencial.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://mastersoundofc.com.br/post-windowblue.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mastersoundofc.com.br/insulfilm-automotivo-aparecida-de-goiania.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://mastersoundofc.com.br/reel-01.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mastersoundofc.com.br/capa-de-volante-costurada-goiania.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://mastersoundofc.com.br/reel-10.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mastersoundofc.com.br/som-automotivo-e-multimidia-aparecida-de-goiania.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://mastersoundofc.com.br/reel-09.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mastersoundofc.com.br/eletrica-automotiva-aparecida-de-goiania.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://mastersoundofc.com.br/reel-09.webp</image:loc></image:image>
   </url>
 </urlset>

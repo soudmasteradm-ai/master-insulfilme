@@ -30,5 +30,5 @@ window.SITE_CONFIG = {
   youtube: "https://www.youtube.com/@master_soudd",
   facebook: "https://www.facebook.com/profile.php?id=61596986270230",
   tiktok: "https://www.tiktok.com/@master_soudd",
-  endereco: "Rua Jamunda com Itu, Vila Brasília — Aparecida de Goiânia/GO, 74905-430"
+  endereco: "Rua Itu, Qd. 80 - Lt. 2-A - Vila Brasília — Aparecida de Goiânia/GO, 74905-430"
 };
