@@ -98,7 +98,7 @@
   function heroStack(items, onClick) {
     var stack = $("#stack"); if (!stack) return;
     stack.innerHTML = items.slice(0, 3).map(function (it, i) {
-      return '<div class="c3d" data-i="' + i + '"><img src="' + esc(it.capa) + '" alt="" width="432" height="768"' + (i === 0 ? ' fetchpriority="high"' : "") + ">" + (i === 0 ? '<span class="pl">' + ico("play") + "</span>" : "") + "</div>";
+      return '<div class="c3d" data-i="' + i + '"><img src="' + esc(it.capa) + '" alt="" width="432" height="768"' + (i === 0 ? ' fetchpriority="high"' : "") + ">" + (i === 0 && it.tipo !== "foto" ? '<span class="pl">' + ico("play") + "</span>" : "") + "</div>";
     }).join("");
     // o 1º vídeo fica no centro (2ª posição da pilha)
     var cards = $$(".c3d", stack);
@@ -151,8 +151,12 @@
   var C = catById(PAGE) || CATS[0];
   var OUTRA = CATS.filter(function (c) { return c.id !== C.id; })[0];
   var waGeral = "Olá! Vi o catálogo de " + C.nome.toLowerCase() + " da Master Soud e quero um orçamento. Meu carro é: ";
-  var VIT = C.vitrine ? C.itens.filter(function (it) { return it.tag === C.vitrine.tag; }) : [];
+  var VITS = (C.vitrines || (C.vitrine ? [C.vitrine] : [])).map(function (v, k) {
+    return { v: v, id: "vitrine-" + (v.id || k), items: C.itens.filter(function (it) { return it.tag === v.tag; }) };
+  }).filter(function (x) { return x.items.length; });
+  var VIT = [].concat.apply([], VITS.map(function (x) { return x.items; }));
   var GAL = C.itens.filter(function (it) { return VIT.indexOf(it) < 0; });
+  function vitBy(re) { return VITS.filter(function (x) { return re.test(x.v.titulo + " " + x.v.tag); })[0]; }
 
   function cardHtml(it, i, big) {
     return '<button class="item tilt' + (big ? " big" : "") + '" data-i="' + i + '" aria-label="Assistir: ' + esc(it.titulo) + '">' +
@@ -164,22 +168,30 @@
   }
 
   function renderVitrine() {
-    if (!VIT.length) return;
-    var v = C.vitrine;
+    if (!VITS.length) return;
     var hb = $(".cta-row .btn-main");
-    if (hb) { hb.href = "#vitrine"; hb.lastChild.textContent = "Ver as capas"; }
-    $("#vitrine").hidden = false;
-    $("#vitEyebrow").textContent = v.eyebrow || "Em destaque";
-    $("#vitTitle").textContent = v.titulo;
-    $("#vitText").textContent = v.texto || "";
-    $("#vitSelos").innerHTML = '<li class="n">' + ico("play") + VIT.length + " vídeos</li>" + (v.selos || []).map(function (t) { return "<li>" + ico("check") + esc(t) + "</li>"; }).join("");
-    $("#vitWaTxt").textContent = "Quero a " + v.titulo.toLowerCase();
-    setWa($("#vitWa"), "Olá! Vi no catálogo a " + v.titulo.toLowerCase() + " e quero fazer no meu carro. Meu carro é: ", "catalogo_vitrine");
-    $("#vitHint").textContent = innerWidth < 820 ? "Arraste para o lado para ver todos · toque para assistir" : "Toque em um vídeo para assistir";
-    var r = $("#vitRail");
-    r.innerHTML = VIT.map(function (it, i) { return cardHtml(it, i, false); }).join("");
-    $$(".item", r).forEach(function (b) { b.addEventListener("click", function () { openLb(VIT, +b.getAttribute("data-i")); }); });
-    bindTilt(r); bindReveal(r, ".item");
+    if (hb) { hb.href = "#" + VITS[0].id; hb.lastChild.textContent = "Ver as capas"; }
+    var box = $("#vitrines");
+    box.innerHTML = VITS.map(function (x) {
+      var v = x.v, n = x.items.length, fotos = x.items.filter(function (i) { return i.tipo === "foto"; }).length;
+      var cont = fotos === n ? n + " fotos" : fotos ? n + " trabalhos" : n + " vídeos";
+      return '<section class="wrap sec vitrine' + (v.estilo ? " vit-" + v.estilo : "") + '" id="' + x.id + '" aria-labelledby="' + x.id + '-t">' +
+        '<div class="vit-box"><div class="vit-head"><div>' +
+        '<span class="eyebrow">' + esc(v.eyebrow || "Em destaque") + "</span>" +
+        '<h2 id="' + x.id + '-t">' + esc(v.titulo) + "</h2>" +
+        '<p class="vit-txt">' + esc(v.texto || "") + "</p>" +
+        '<ul class="chips vit-selos"><li class="n">' + ico(fotos === n ? "camera" : "play") + cont + "</li>" +
+        (v.selos || []).map(function (t) { return "<li>" + ico("check") + esc(t) + "</li>"; }).join("") + "</ul></div>" +
+        '<a class="btn btn-wa vit-wa" href="#">' + ico("wa") + "<span>Quero essa capa</span></a></div>" +
+        '<p class="vit-hint">' + (innerWidth < 820 ? "Arraste para o lado para ver todos · toque para ampliar" : "Toque para ampliar") + "</p>" +
+        '<div class="vit-rail">' + x.items.map(function (it, i) { return cardHtml(it, i, false); }).join("") + "</div></div></section>";
+    }).join("");
+    VITS.forEach(function (x) {
+      var sec = document.getElementById(x.id);
+      setWa($(".vit-wa", sec), "Olá! Vi no catálogo a " + x.v.titulo.toLowerCase() + " e quero fazer no meu carro. Meu carro é: ", "catalogo_" + x.id);
+      $$(".item", sec).forEach(function (b) { b.addEventListener("click", function () { openLb(x.items, +b.getAttribute("data-i")); }); });
+      bindTilt(sec); bindReveal(sec, ".item");
+    });
   }
 
   function renderHero() {
@@ -187,7 +199,7 @@
     $("#heroEyebrow").textContent = "Catálogo de " + C.nome.toLowerCase();
     $("#heroTitle").innerHTML = esc(C.tituloA) + ' <span class="grad">' + esc(C.tituloB) + "</span>";
     $("#heroSub").textContent = C.resumo;
-    $("#heroChips").innerHTML = '<li class="n">' + ico("play") + C.itens.length + " vídeos reais</li>" +
+    $("#heroChips").innerHTML = '<li class="n">' + ico("play") + C.itens.length + (C.itens.some(function (i) { return i.tipo === "foto"; }) ? " trabalhos reais" : " vídeos reais") + "</li>" +
       (C.chips || []).map(function (t) { return "<li>" + ico("check") + esc(t) + "</li>"; }).join("");
     setWa($("#heroWa"), waGeral, "catalogo_hero");
     var heroList = VIT.length ? VIT : C.itens;
@@ -270,6 +282,7 @@
   function showLb() {
     var it = lbList[lbI], m = $("#lbMedia");
     if (!it) return;
+    m.classList.toggle("foto", it.tipo === "foto");
     if (it.tipo === "foto") m.innerHTML = '<img src="' + esc(it.src) + '" alt="' + esc(it.titulo) + '">';
     else {
       m.innerHTML = '<video src="' + esc(it.src) + '" poster="' + esc(it.capa || "") + '" controls playsinline preload="auto"></video>';
@@ -351,7 +364,7 @@
         ]) + scrollBtn("trabalhos", "Ir para os vídeos");
       } },
     { id: "opcoes", k: isFilm ? ["opcao", "opcoes", "qual a diferenca", "diferenca", "profissional", "premium", "window", "windowblue", "tipos"] : ["opcao", "opcoes", "qual a diferenca", "diferenca", "semi", "sintetic", "couro", "premium", "legitimo", "tipos", "costura"],
-      a: function () { return (isFilm ? "Temos estas opções de película:" : "Temos dois tipos de capa:") + "<br><br>" + opcoesTxt(C) + "<br><br>" + (VIT.length ? scrollBtn("vitrine", "Ver vídeos da " + C.vitrine.titulo.toLowerCase()) + "<br>" : "") + scrollBtn("opcoes", "Ver as opções na página"); } },
+      a: function () { return (isFilm ? "Temos estas opções de película:" : "Temos dois tipos de capa:") + "<br><br>" + opcoesTxt(C) + "<br><br>" + VITS.map(function (x) { return scrollBtn(x.id, "Ver " + x.v.titulo.toLowerCase()) + "<br>"; }).join("") + scrollBtn("opcoes", "Ver as opções na página"); } },
     { id: "tom", k: ["g5", "g20", "g35", "tonalidade", "escura", "escuro", "clara", "claro", "transparente", "incolor", "qual pelicula", "qual escolher", "noite", "enxergar"],
       a: function () {
         return "Quanto menor o número, mais escura a película:" + ul((F.legenda || []).map(function (l) { return "<b>" + esc(l[0]) + "</b>: " + esc(l[1]); })) +
@@ -392,15 +405,19 @@
       a: function () { return "Por nada! 🙌 Quando quiser, é só mandar o modelo do carro no WhatsApp para agendar." + waBtn("Agendar agora", waGeral); } }
   ];
   if (!isFilm) INTENTS = INTENTS.filter(function (i) { return i.id !== "residencial"; });
-  if (VIT.length) INTENTS.push({ id: "semi", k: ["semissintetica", "semi sintetica", "semissintetico", "semi"],
-    a: function () {
-      var o = (C.opcoes || []).filter(function (x) { return /semi/i.test(x.nome); })[0];
-      return "<b>" + esc(C.vitrine.titulo) + "</b>: " + esc(C.vitrine.texto) + (o ? ul(o.itens.map(esc)) : "<br><br>") + scrollBtn("vitrine", "Ver os " + VIT.length + " vídeos em destaque");
+  [["semi", /semi/i, ["semissintetica", "semi sintetica", "semissintetico", "semi"]],
+   ["premium", /premium|couro/i, ["premium", "couro legitimo", "couro", "legitimo", "costura na maquina", "fibra de carbono", "carbono", "perfurado"]]
+  ].forEach(function (d) {
+    var x = vitBy(d[1]); if (!x) return;
+    INTENTS.push({ id: d[0], k: d[2], a: function () {
+      var o = (C.opcoes || []).filter(function (op) { return d[1].test(op.nome); })[0];
+      return "<b>" + esc(x.v.titulo) + "</b>: " + esc(x.v.texto) + (o && o.tempo ? "<br><br>Tempo de serviço: " + esc(o.tempo) + "." : "") + "<br><br>" + scrollBtn(x.id, "Ver os " + x.items.length + " trabalhos em destaque");
     } });
+  });
 
   var QUICK = isFilm
     ? [["Como usar o catálogo", "como"], ["Opções de película", "opcoes"], ["Qual tonalidade escolher?", "tom"], ["Garantia", "garantia"], ["Cuidados depois", "cuidados"], ["Valores", "preco"], ["Endereço e horário", "local"], ["Atende a domicílio?", "domicilio"], ["Falar com atendente", "humano"]]
-    : [["Como usar o catálogo", "como"], ["Capa semissintética", "semi"], ["Diferença entre as capas", "opcoes"], ["Tempo de serviço", "tempo"], ["Durabilidade", "garantia"], ["Cuidados", "cuidados"], ["Valores", "preco"], ["Endereço e horário", "local"], ["Falar com atendente", "humano"]];
+    : [["Como usar o catálogo", "como"], ["Capa premium em couro", "premium"], ["Capa semissintética", "semi"], ["Diferença entre as capas", "opcoes"], ["Tempo de serviço", "tempo"], ["Durabilidade", "garantia"], ["Cuidados", "cuidados"], ["Valores", "preco"], ["Endereço e horário", "local"], ["Falar com atendente", "humano"]];
 
   function intentById(id) { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].id === id) return INTENTS[i]; }
   function match(text) {
@@ -410,7 +427,7 @@
       it.k.forEach(function (k) { var nk = norm(k); if (t.indexOf(nk.length <= 3 ? " " + nk + " " : nk) >= 0) s += nk.length > 6 ? 2 : 1; });
       if (it.id === "oi" || it.id === "obrigado") s *= .6;
       if (it.id === "preco") s *= 1.3; // pergunta de valor tem prioridade
-      if (it.id === "semi") s *= 1.4;
+      if (it.id === "semi" || it.id === "premium") s *= 1.4;
       if (s > score) { score = s; best = it; }
     });
     return best;
@@ -454,7 +471,7 @@
     bot.started = true;
     botSay("Olá! 👋 Seja bem-vindo ao catálogo de <b>" + esc(C.nome.toLowerCase()) + "</b> da Master Soud.", 400)
       .then(function () {
-        return botSay("Aqui estão <b>" + C.itens.length + " vídeos de trabalhos reais</b> feitos na nossa oficina." + (VIT.length ? " Logo no topo estão em destaque os vídeos da <b>" + esc(C.vitrine.titulo.toLowerCase()) + "</b>." : "") + " Toque em qualquer vídeo para assistir e arraste para o lado para ver o próximo. Mais abaixo você encontra as opções, " + (isFilm ? "as tonalidades, " : "") + "a garantia e os cuidados depois do serviço.", 1000);
+        return botSay("Aqui estão <b>" + C.itens.length + " trabalhos reais</b> feitos na nossa oficina." + (VITS.length ? " Logo no topo estão em destaque: " + VITS.map(function (x) { return "<b>" + esc(x.v.titulo.toLowerCase()) + "</b>"; }).join(" e ") + "." : "") + " Toque em qualquer vídeo para assistir e arraste para o lado para ver o próximo. Mais abaixo você encontra as opções, " + (isFilm ? "as tonalidades, " : "") + "a garantia e os cuidados depois do serviço.", 1000);
       })
       .then(function () { return botSay("Ficou com alguma dúvida? Toque num assunto abaixo ou escreva sua pergunta. 👇", 700); });
   }

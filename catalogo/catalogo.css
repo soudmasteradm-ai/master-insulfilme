@@ -244,6 +244,8 @@ h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:perspective(900px) scale(.9) rotateX(12deg)}}
 .lb-media{border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:calc(100dvh - 150px);margin:0 auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(150,190,240,.2)}
+.lb-media.foto{aspect-ratio:auto;background:transparent}
+.lb-media.foto img{height:auto;max-height:calc(100dvh - 150px);background:transparent;border-radius:22px}
 .lb-media video,.lb-media img{width:100%;height:100%;object-fit:contain;background:#000}
 .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .lb-info{min-width:0}
@@ -310,6 +312,13 @@ h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
 .vit-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .vit-rail .item{border-color:rgba(111,182,255,.3)}
 .vit-rail .item .t{font-size:.86rem}
+.tag[data-t="Premium couro"]{background:linear-gradient(135deg,#2b2009,#4d3711);color:#ffd76a;border-color:rgba(245,194,85,.65);box-shadow:0 4px 14px -4px rgba(245,194,85,.6)}
+.vit-gold .vit-box{background:radial-gradient(circle at 12% 0%,rgba(245,194,85,.2),transparent 45%),radial-gradient(circle at 100% 100%,rgba(111,182,255,.18),transparent 45%),linear-gradient(160deg,rgba(28,30,36,.92),rgba(8,10,14,.95));box-shadow:0 50px 90px -40px rgba(245,194,85,.35)}
+.vit-gold .vit-box::before{background:conic-gradient(from var(--ang),rgba(245,194,85,.15),#ffd76a,rgba(111,182,255,.7),rgba(245,194,85,.15) 45%,#f0a92e 75%,rgba(245,194,85,.15))}
+.vit-gold .eyebrow{color:#ffd76a}
+.vit-gold h2{background:linear-gradient(100deg,#fff 0%,#ffe3a1 50%,#f5c255 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vit-gold .vit-rail .item{border-color:rgba(245,194,85,.35)}
+.vitrine+.vitrine{padding-top:28px}
 .tag[data-t="Semissintética"]{background:linear-gradient(135deg,#6fb6ff,#3f7fc0);color:#fff;border-color:transparent;box-shadow:0 4px 14px -4px rgba(111,182,255,.8)}
 @media (max-width:1020px){.vit-rail{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:820px){

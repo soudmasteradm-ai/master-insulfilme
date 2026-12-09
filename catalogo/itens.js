@@ -84,17 +84,29 @@ window.CATALOGO = {
       icone: "wheel",
       tituloA: "Volante novo",
       tituloB: "de novo.",
-      resumo: "Vídeos reais de volantes que revestimos sob medida. Veja o processo, o acabamento da costura e o resultado final em cada carro.",
+      resumo: "Fotos e vídeos reais de volantes que revestimos sob medida. Veja o processo, o acabamento da costura e o resultado final em cada carro.",
       chips: ["Costura à mão ou na máquina", "Couro legítimo", "Sob medida para o seu volante"],
       marquee: ["Costura à mão", "Couro legítimo", "Acabamento cromado", "Sob medida", "Volante descascado", "Volante gasto", "Durabilidade", "Pegada firme"],
       garantia: "A capa Premium em couro legítimo tem durabilidade média de 10 anos. Qualquer problema, é só chamar a gente.",
-      vitrine: {
-        tag: "Semissintética",
-        eyebrow: "Em destaque",
-        titulo: "Capa semissintética",
-        texto: "Costura feita à mão, capa embutida nas laterais e embaixo e acabamento cromado. Fica pronta em cerca de 30 minutos, sem tirar o volante do carro.",
-        selos: ["Costura à mão", "Acabamento cromado", "Pronta em ≈ 30 min"]
-      },
+      vitrines: [
+        {
+          id: "premium",
+          tag: "Premium couro",
+          eyebrow: "Em destaque · Premium",
+          titulo: "Capa premium em couro legítimo",
+          texto: "Couro legítimo costurado na máquina. Retiramos o volante do carro, todos os comandos e acabamentos, e fazemos uma costura premium até o meio do volante. Acabamento de fábrica, com durabilidade média de 10 anos.",
+          selos: ["Couro legítimo", "Costura premium", "Durabilidade ≈ 10 anos"],
+          estilo: "gold"
+        },
+        {
+          id: "semissintetica",
+          tag: "Semissintética",
+          eyebrow: "Em destaque",
+          titulo: "Capa semissintética",
+          texto: "Costura feita à mão, capa embutida nas laterais e embaixo e acabamento cromado. Fica pronta em cerca de 30 minutos, sem tirar o volante do carro.",
+          selos: ["Costura à mão", "Acabamento cromado", "Pronta em ≈ 30 min"]
+        }
+      ],
       opcoesTitulo: "Os dois tipos de capa",
       opcoes: [
         {
@@ -129,6 +141,15 @@ window.CATALOGO = {
         "Com o carro no sol, use protetor de para-brisa: o revestimento dura muito mais."
       ],
       itens: [
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-01.webp", capa: "/catalogo/capas/vol-prem-01.webp", titulo: "Volkswagen Amarok em couro legítimo", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-02.webp", capa: "/catalogo/capas/vol-prem-02.webp", titulo: "Hyundai: costura premium", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-03.webp", capa: "/catalogo/capas/vol-prem-03.webp", titulo: "Nissan com couro legítimo", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-04.webp", capa: "/catalogo/capas/vol-prem-04.webp", titulo: "Porsche: couro perfurado", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-05.webp", capa: "/catalogo/capas/vol-prem-05.webp", titulo: "Ford: couro com detalhes em carbono", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-06.webp", capa: "/catalogo/capas/vol-prem-06.webp", titulo: "Fiat Pulse: volante em couro", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-07.webp", capa: "/catalogo/capas/vol-prem-07.webp", titulo: "Volkswagen: detalhe da costura", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-08.webp", capa: "/catalogo/capas/vol-prem-08.webp", titulo: "Chevrolet com couro legítimo", tag: "Premium couro" },
+        { tipo: "foto", src: "/catalogo/midia/vol-prem-09.webp", capa: "/catalogo/capas/vol-prem-09.webp", titulo: "Volantes desmontados, prontos para instalar", tag: "Premium couro" },
         { tipo: "video", src: "/catalogo/midia/vol-semi-01.mp4", capa: "/catalogo/capas/vol-semi-01.webp", titulo: "Volkswagen com capa semissintética", tag: "Semissintética" },
         { tipo: "video", src: "/catalogo/midia/vol-semi-02.mp4", capa: "/catalogo/capas/vol-semi-02.webp", titulo: "Chevrolet com capa semissintética", tag: "Semissintética" },
         { tipo: "video", src: "/catalogo/midia/vol-semi-03.mp4", capa: "/catalogo/capas/vol-semi-03.webp", titulo: "Hyundai: costura feita à mão", tag: "Semissintética" },
