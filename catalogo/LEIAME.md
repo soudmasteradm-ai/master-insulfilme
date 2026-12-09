@@ -1,14 +1,15 @@
-# Catálogo de trabalhos (página oculta)
+# Catálogos de trabalhos (páginas ocultas)
 
-Endereço para enviar aos clientes: https://mastersoundofc.com.br/catalogo/
+Links para enviar aos clientes:
+- Insulfilme: https://mastersoundofc.com.br/catalogo/insulfilme/
+- Capa de volante: https://mastersoundofc.com.br/catalogo/volante/
+- (Escolha entre os dois: https://mastersoundofc.com.br/catalogo/)
 
-- Não aparece no menu do site, não está no sitemap e tem `noindex` (o Google não lista).
-- Links diretos por menu: `/catalogo/#volante`, `/catalogo/#insulfilme`, `/catalogo/#outros`.
-- Cada vídeo tem link próprio (botão compartilhar no player), ex.: `/catalogo/#volante/ms-01-capa-volante-gol-g7`.
+- Fora do menu do site, fora do sitemap e com `noindex` (não aparecem no Google).
+- Sem preços: o assistente orienta o cliente a pedir o valor no WhatsApp.
+- Cada vídeo tem link próprio (botão compartilhar no player), ex.: `/catalogo/volante/#ms-01-capa-volante-gol-g7`.
 
 ## Adicionar fotos e vídeos novos
 1. Vídeo/foto em `catalogo/midia/` (vídeo em MP4 H.264, 720p).
-2. Capa (primeiro quadro, 432x768 WebP) em `catalogo/capas/` com o mesmo nome.
+2. Capa (432x768 WebP) em `catalogo/capas/` com o mesmo nome.
 3. Uma linha nova em `catalogo/itens.js`, na categoria certa.
-
-Preços e textos das opções também ficam em `catalogo/itens.js` (`mostrarPrecos: false` esconde os valores).

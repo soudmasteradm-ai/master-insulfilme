@@ -1,101 +1,62 @@
 /* =========================================================
-   CATÁLOGO MASTER SOUD — CONTEÚDO
+   CATÁLOGO MASTER SOUD — CONTEÚDO (sem preços)
+   Links:  /catalogo/insulfilme/   e   /catalogo/volante/
    Para adicionar um trabalho novo:
-   1. Coloque o vídeo/foto em /catalogo/midia/ e a capa em /catalogo/capas/
+   1. Vídeo/foto em /catalogo/midia/ e a capa em /catalogo/capas/
    2. Copie uma linha de "itens" da categoria certa e troque os dados.
-   tipo: "video" ou "foto"   |   tag: Destaque, Processo, Resultado,
+   tipo: "video" ou "foto"  |  tag: Destaque, Processo, Resultado,
    Antes e depois, Feedback, Relatório, Residencial...
    ========================================================= */
 window.CATALOGO = {
-  mostrarPrecos: true,
   atualizado: "Dezembro de 2026",
 
   categorias: [
     {
-      id: "volante",
-      nome: "Capa de volante",
-      curto: "Volantes",
-      icone: "wheel",
-      titulo: "Volante novo de novo",
-      resumo: "Volante descascado, gasto ou grudando na mão? A gente reveste sob medida e ele volta a ter cara de carro novo.",
-      opcoes: [
-        {
-          nome: "Semissintética",
-          destaque: "Prático e rápido",
-          tempo: "≈ 30 minutos",
-          itens: [
-            "Costura feita à mão",
-            "Capa embutida nas laterais e embaixo",
-            "Acabamento cromado",
-            "Não precisa tirar o volante do carro"
-          ]
-        },
-        {
-          nome: "Premium couro legítimo",
-          destaque: "Acabamento de fábrica",
-          tempo: "≈ meio dia",
-          selo: "Mais durável",
-          itens: [
-            "Couro legítimo costurado na máquina",
-            "Volante desmontado: retiramos comandos e acabamentos",
-            "Costura premium até o meio do volante",
-            "Durabilidade média de 10 anos"
-          ]
-        }
-      ],
-      cuidados: [
-        "Limpe com pano levemente úmido e sabão neutro.",
-        "Evite álcool, silicone e produtos à base de solvente.",
-        "Com o carro no sol, use protetor de para-brisa: o couro dura muito mais."
-      ],
-      itens: [
-        { tipo: "video", src: "/social/master-soud-anuncio-capa-volante.mp4", capa: "/catalogo/capas/master-soud-anuncio-capa-volante.webp", titulo: "Volante descascado? A gente resolve", tag: "Destaque" },
-        { tipo: "video", src: "/social/ms-01-capa-volante-gol-g7.mp4", capa: "/catalogo/capas/ms-01-capa-volante-gol-g7.webp", titulo: "Gol G7: capa costurada à mão", tag: "Processo" },
-        { tipo: "video", src: "/social/ms-12-capa-volante-recuperacao.mp4", capa: "/catalogo/capas/ms-12-capa-volante-recuperacao.webp", titulo: "Recuperação de volante, passo a passo", tag: "Antes e depois" },
-        { tipo: "video", src: "/social/ms-10-capa-volante-preco-justo.mp4", capa: "/catalogo/capas/ms-10-capa-volante-preco-justo.webp", titulo: "Volkswagen com capa nova", tag: "Resultado" },
-        { tipo: "video", src: "/social/ms-06-capa-volante-horario.mp4", capa: "/catalogo/capas/ms-06-capa-volante-horario.webp", titulo: "Hyundai com capa sob medida", tag: "Resultado" }
-      ]
-    },
-
-    {
       id: "insulfilme",
+      link: "/catalogo/insulfilme/",
       nome: "Insulfilme",
-      curto: "Insulfilme",
       icone: "film",
-      titulo: "Menos calor, mais privacidade",
-      resumo: "Aplicador autorizado Windowblue e Window Premium. Película com garantia, aplicada com cuidado em cada detalhe do seu carro.",
+      tituloA: "Menos calor,",
+      tituloB: "mais privacidade.",
+      resumo: "Vídeos reais de películas aplicadas na nossa oficina. Assista, compare as tonalidades e veja de perto o acabamento de cada carro.",
+      chips: ["Aplicador autorizado Windowblue", "Window Premium", "Película com garantia"],
+      marquee: ["Windowblue", "Window Premium", "G5", "G20", "G35", "Proteção UV", "Menos calor", "Privacidade", "Acabamento sem bolhas", "Garantia"],
+      garantia: "Aplicador autorizado Windowblue e Window Premium. A garantia varia conforme a película: a G20, por exemplo, tem 4 anos.",
+      opcoesTitulo: "Opções de película",
       opcoes: [
         {
           nome: "Película Profissional",
           destaque: "Ótimo custo-benefício",
-          preco: "R$ 230",
+          icone: "film",
           itens: [
-            "Escolha da tonalidade com o aplicador",
+            "Para carros hatch e sedan",
+            "Você escolhe a tonalidade com o aplicador",
             "Acabamento limpo, sem bolhas"
           ]
         },
         {
           nome: "Window Premium",
-          destaque: "4 portas + vidro traseiro",
-          preco: "R$ 350",
+          destaque: "Quatro portas + vidro traseiro",
           selo: "Mais pedida",
+          icone: "shield",
           itens: [
+            "Para carros hatch e sedan",
             "Proteção contra calor e raios UV",
-            "Com para-brisa: total de R$ 630"
+            "Pode incluir também o para-brisa"
           ]
         }
       ],
       legenda: [
-        ["G5", "a mais escura, privacidade total"],
-        ["G20", "escura, equilíbrio entre visão e privacidade"],
-        ["G35", "mais clara, boa para quem dirige à noite"],
-        ["Windowblue incolor", "quase não muda a cor do vidro, mas barra o calor"]
+        ["G5", "A mais escura. Privacidade total."],
+        ["G20", "Escura, com equilíbrio entre visão e privacidade."],
+        ["G35", "Mais clara, boa para quem dirige muito à noite."],
+        ["Windowblue incolor", "Quase não muda a cor do vidro, mas barra o calor."]
       ],
       cuidados: [
         "Evite abaixar os vidros nos primeiros 3 dias.",
         "Não limpe o lado de dentro do vidro por 7 dias.",
         "Pontinhos de água ou leve embaçado somem sozinhos na secagem.",
-        "Para limpar depois, use pano macio e água com sabão neutro, sem nada abrasivo."
+        "Depois, limpe com pano macio e água com sabão neutro, sem nada abrasivo."
       ],
       itens: [
         { tipo: "video", src: "/social/master-soud-anuncio-insulfilm-garantia.mp4", capa: "/catalogo/capas/master-soud-anuncio-insulfilm-garantia.webp", titulo: "Carro virando um forno? Tem solução", tag: "Destaque" },
@@ -117,32 +78,55 @@ window.CATALOGO = {
     },
 
     {
-      id: "outros",
-      nome: "Outros serviços",
-      curto: "Outros",
-      icone: "bolt",
-      titulo: "Tudo para o seu carro num lugar só",
-      resumo: "Som, multimídia, elétrica, limpeza e acessórios. Fala com a gente que encaixamos no mesmo dia do seu insulfilme ou volante.",
-      servicos: [
-        { icone: "speaker", nome: "Som automotivo e multimídia", link: "/som-automotivo-e-multimidia-aparecida-de-goiania.html" },
-        { icone: "camera", nome: "Câmera e sensor de ré" },
-        { icone: "alarm", nome: "Alarme e bloqueador antifurto", link: "/eletrica-automotiva-aparecida-de-goiania.html" },
-        { icone: "lock", nome: "Vidro e trava elétrica", link: "/eletrica-automotiva-aparecida-de-goiania.html" },
-        { icone: "window", nome: "Recuperação de máquina de vidro e fechadura" },
-        { icone: "bulb", nome: "Lâmpadas LED: venda e instalação" },
-        { icone: "headlight", nome: "Polimento de farol" },
-        { icone: "clean", nome: "Limpeza de teto e higienização interna" },
-        { icone: "layers", nome: "Plotagem de soleira e coluna" },
-        { icone: "wrench", nome: "Elétrica em geral e acessórios", link: "/eletrica-automotiva-aparecida-de-goiania.html" },
-        { icone: "house", nome: "Insulfilm residencial e comercial", link: "/residencial.html" }
+      id: "volante",
+      link: "/catalogo/volante/",
+      nome: "Capa de volante",
+      icone: "wheel",
+      tituloA: "Volante novo",
+      tituloB: "de novo.",
+      resumo: "Vídeos reais de volantes que revestimos sob medida. Veja o processo, o acabamento da costura e o resultado final em cada carro.",
+      chips: ["Costura à mão ou na máquina", "Couro legítimo", "Sob medida para o seu volante"],
+      marquee: ["Costura à mão", "Couro legítimo", "Acabamento cromado", "Sob medida", "Volante descascado", "Volante gasto", "Durabilidade", "Pegada firme"],
+      garantia: "A capa Premium em couro legítimo tem durabilidade média de 10 anos. Qualquer problema, é só chamar a gente.",
+      opcoesTitulo: "Os dois tipos de capa",
+      opcoes: [
+        {
+          nome: "Semissintética",
+          destaque: "Prática e rápida",
+          tempo: "cerca de 30 minutos",
+          icone: "wheel",
+          itens: [
+            "Costura feita à mão",
+            "Capa embutida nas laterais esquerda, direita e embaixo",
+            "Acabamento cromado",
+            "Não precisa tirar o volante do carro"
+          ]
+        },
+        {
+          nome: "Premium couro legítimo",
+          destaque: "Acabamento de fábrica",
+          tempo: "cerca de meio dia",
+          selo: "Mais durável",
+          icone: "shield",
+          itens: [
+            "Couro legítimo, costurado na máquina",
+            "Retiramos o volante do carro, todos os comandos e acabamentos",
+            "Costura premium até o meio do volante",
+            "Durabilidade média de 10 anos"
+          ]
+        }
       ],
       cuidados: [
-        "Mande o modelo e o ano do carro no WhatsApp para um orçamento certeiro.",
-        "Serviços elétricos e de som são testados na hora, na sua frente.",
-        "Atendemos também a domicílio em Aparecida de Goiânia e região."
+        "Limpe com pano levemente úmido e sabão neutro.",
+        "Evite álcool, silicone e produtos à base de solvente.",
+        "Com o carro no sol, use protetor de para-brisa: o revestimento dura muito mais."
       ],
       itens: [
-        { tipo: "video", src: "/social/ms-09-higienizacao-gol-g5.mp4", capa: "/catalogo/capas/ms-09-higienizacao-gol-g5.webp", titulo: "Higienização interna no Gol G5", tag: "Processo" }
+        { tipo: "video", src: "/social/master-soud-anuncio-capa-volante.mp4", capa: "/catalogo/capas/master-soud-anuncio-capa-volante.webp", titulo: "Volante descascado? A gente resolve", tag: "Destaque" },
+        { tipo: "video", src: "/social/ms-01-capa-volante-gol-g7.mp4", capa: "/catalogo/capas/ms-01-capa-volante-gol-g7.webp", titulo: "Gol G7: capa costurada à mão", tag: "Processo" },
+        { tipo: "video", src: "/social/ms-12-capa-volante-recuperacao.mp4", capa: "/catalogo/capas/ms-12-capa-volante-recuperacao.webp", titulo: "Recuperação de volante, passo a passo", tag: "Antes e depois" },
+        { tipo: "video", src: "/social/ms-10-capa-volante-preco-justo.mp4", capa: "/catalogo/capas/ms-10-capa-volante-preco-justo.webp", titulo: "Volkswagen com capa nova", tag: "Resultado" },
+        { tipo: "video", src: "/social/ms-06-capa-volante-horario.mp4", capa: "/catalogo/capas/ms-06-capa-volante-horario.webp", titulo: "Hyundai com capa sob medida", tag: "Resultado" }
       ]
     }
   ]

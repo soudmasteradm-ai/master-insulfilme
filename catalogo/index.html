@@ -4,32 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo de trabalhos | Master Soud</title>
-<meta name="description" content="Veja de perto nossos trabalhos de capa de volante, insulfilme e outros serviços automotivos. Master Soud, Aparecida de Goiânia.">
-<!-- Página exclusiva para clientes: fora do Google, fora do menu e do sitemap -->
+<meta name="description" content="Vídeos reais dos trabalhos de insulfilme e capa de volante da Master Soud, em Aparecida de Goiânia.">
+<!-- Página exclusiva para clientes: fora do Google, do menu e do sitemap -->
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="googlebot" content="noindex,nofollow">
 <meta name="theme-color" content="#05070a">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Master Soud">
 <meta property="og:title" content="Catálogo de trabalhos — Master Soud">
-<meta property="og:description" content="Capa de volante, insulfilme e outros serviços. Veja os vídeos dos nossos trabalhos e tire suas dúvidas.">
+<meta property="og:description" content="Vídeos reais dos trabalhos de insulfilme e capa de volante da Master Soud, em Aparecida de Goiânia.">
 <meta property="og:url" content="https://mastersoundofc.com.br/catalogo/">
 <meta property="og:image" content="https://mastersoundofc.com.br/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/catalogo/catalogo.css?v=20261209a">
-
+<link rel="stylesheet" href="/catalogo/catalogo.css?v=20261209c">
 <script src="/config.js?v=20261122"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -37,12 +31,11 @@
   gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   try { if (localStorage.getItem('ms_consent') === 'yes') gtag('consent', 'update', {analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'}); } catch (e) {}
   gtag('js', new Date());
-  gtag('config', 'G-6LS2Y4Z3Y0', {page_title: 'Catálogo de trabalhos'});
+  gtag('config', 'G-6LS2Y4Z3Y0');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6LS2Y4Z3Y0"></script>
 </head>
-<body>
-
+<body data-cat="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-film" viewBox="0 0 24 24"><path d="M3 17l3-8a3 3 0 0 1 2.8-2h6.4A3 3 0 0 1 18 9l3 8"/><path d="M2 17h20v2a1 1 0 0 1-1 1h-2v-2H5v2H3a1 1 0 0 1-1-1z"/><path d="M8 7l-2 6M12 7l-2 6M16 7l-2 6" opacity=".55"/></symbol>
@@ -82,74 +75,32 @@
 </svg>
 
 <div class="bg" aria-hidden="true">
+  <div class="bg-aurora"></div>
   <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
   <div class="bg-floor"></div>
+  <div class="bg-noise"></div>
 </div>
 
-<a class="skip" href="#painel">Pular para o catálogo</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="Master Soud — página inicial">
+    <a class="brand" href="/" aria-label="Master Soud — site oficial">
       <img src="/logo.webp" alt="" width="40" height="40">
-      <span><b>Master Soud</b><small>Catálogo de trabalhos</small></span>
+      <span><b>Master Soud</b><small id="brandSub">Catálogo de trabalhos</small></span>
     </a>
-    <a class="btn btn-wa btn-sm" data-wa="Olá! Vi o catálogo da Master Soud e quero um orçamento." href="#">
-      <svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span>
-    </a>
+    <nav class="top-social" id="topSocial" aria-label="Redes sociais"></nav>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
+<main id="conteudo">
+  <section class="hero hero-home wrap">
     <div class="hero-txt">
       <span class="eyebrow">Catálogo exclusivo para clientes</span>
       <h1>Nossos trabalhos, <span class="grad">de perto.</span></h1>
-      <p class="sub">Vídeos reais da nossa oficina em Aparecida de Goiânia. Escolha um menu abaixo, assista aos resultados e tire suas dúvidas com o nosso assistente.</p>
-      <ul class="stats" id="stats"></ul>
+      <p class="sub">Escolha o serviço e assista aos vídeos reais da nossa oficina em Aparecida de Goiânia.</p>
     </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="stage-ring"></div>
-      <div class="stack" id="stack"></div>
-      <div class="stage-shadow"></div>
-    </div>
-  </section>
-
-  <nav class="tabs-wrap" aria-label="Menus do catálogo">
-    <div class="wrap">
-      <div class="tabs" role="tablist" id="tabs"></div>
-    </div>
-  </nav>
-
-  <section id="painel" class="wrap painel" role="tabpanel" aria-live="polite"></section>
-
-  <section class="wrap passos" aria-labelledby="t-passos">
-    <span class="eyebrow">Como funciona</span>
-    <h2 id="t-passos">Do orçamento à entrega, sem complicação</h2>
-    <ol class="passos-grid">
-      <li class="tilt"><b>1</b><h3>Escolha o serviço</h3><p>Navegue pelos menus e veja os vídeos do que mais combina com você.</p></li>
-      <li class="tilt"><b>2</b><h3>Mande o modelo do carro</h3><p>No WhatsApp, diga o modelo e o ano. Respondemos com o valor certinho.</p></li>
-      <li class="tilt"><b>3</b><h3>Agende seu horário</h3><p>Combine o dia. Fazemos na oficina ou a domicílio, em Aparecida e região.</p></li>
-    </ol>
-  </section>
-
-  <section class="wrap infos" aria-labelledby="t-infos">
-    <span class="eyebrow">Informações</span>
-    <h2 id="t-infos">Bom saber antes de vir</h2>
-    <div class="infos-grid">
-      <div class="info tilt"><svg class="ico"><use href="#i-clock"/></svg><h3>Horário</h3><p>Segunda a sexta, das 8h às 18h<br>Sábado, das 8h às 12h</p></div>
-      <a class="info tilt" id="mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Master%20Soud%20Rua%20Itu%20Qd.%2080%20Lt.%202-A%20Vila%20Bras%C3%ADlia%20Aparecida%20de%20Goi%C3%A2nia"><svg class="ico"><use href="#i-pin"/></svg><h3>Endereço</h3><p>Rua Itu, Qd. 80, Lt. 2-A, Vila Brasília<br>Aparecida de Goiânia/GO <span class="lnk">Abrir no mapa <svg class="ico"><use href="#i-arrow"/></svg></span></p></a>
-      <div class="info tilt"><svg class="ico"><use href="#i-card"/></svg><h3>Pagamento</h3><p>Pix, cartão de crédito, cartão de débito e dinheiro.</p></div>
-      <div class="info tilt"><svg class="ico"><use href="#i-shield"/></svg><h3>Garantia</h3><p>Aplicador autorizado Windowblue e Window Premium. A garantia varia conforme a película: a G20, por exemplo, tem 4 anos.</p></div>
-    </div>
-  </section>
-
-  <section class="wrap cta-final">
-    <div class="cta-box tilt">
-      <h2>Gostou do que viu?</h2>
-      <p>Mande o modelo do seu carro e o serviço que você quer. A gente responde rapidinho.</p>
-      <a class="btn btn-wa btn-lg" data-wa="Olá! Vi o catálogo da Master Soud e quero um orçamento." href="#"><svg class="ico"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a>
-    </div>
+    <div class="escolha" id="escolha"></div>
   </section>
 </main>
 
@@ -158,51 +109,12 @@
     <img class="foot-logo" src="/logo-wide.png" alt="Master Soud" width="220" height="64" loading="lazy">
     <p class="foot-sub">Siga a Master Soud e acompanhe os trabalhos do dia a dia.</p>
     <div class="social" id="social"></div>
-    <p class="fine">Catálogo atualizado em <span id="atualizado"></span>. Vídeos de trabalhos reais da Master Soud.</p>
+    <p class="fine">Vídeos de trabalhos reais da Master Soud · Atualizado em <span id="atualizado"></span></p>
     <a class="fine lnk-site" href="/">Visitar o site completo</a>
   </div>
 </footer>
 
-<!-- Player -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vídeo do trabalho" hidden>
-  <div class="lb-back" data-close></div>
-  <div class="lb-box">
-    <div class="lb-media" id="lbMedia"></div>
-    <div class="lb-bar">
-      <div class="lb-info"><span class="tag" id="lbTag"></span><b id="lbTitle"></b><small id="lbCount"></small></div>
-      <div class="lb-actions">
-        <button class="ib" id="lbShare" aria-label="Compartilhar este vídeo"><svg class="ico"><use href="#i-share"/></svg></button>
-        <a class="ib ib-wa" id="lbWa" href="#" target="_blank" rel="noopener" aria-label="Quero esse serviço no WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-      </div>
-    </div>
-    <button class="ib lb-x" data-close aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
-    <button class="ib lb-nav lb-prev" id="lbPrev" aria-label="Anterior"><svg class="ico"><use href="#i-left"/></svg></button>
-    <button class="ib lb-nav lb-next" id="lbNext" aria-label="Próximo"><svg class="ico"><use href="#i-right"/></svg></button>
-  </div>
-</div>
-
-<!-- Assistente -->
-<div class="bot" id="bot">
-  <div class="bot-panel" id="botPanel" role="dialog" aria-label="Assistente Master Soud" hidden>
-    <div class="bot-head">
-      <img src="/logo.webp" alt="" width="36" height="36">
-      <div><b>Assistente Master Soud</b><small><i class="dot"></i>Responde na hora</small></div>
-      <button class="ib" id="botClose" aria-label="Fechar assistente"><svg class="ico"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="bot-log" id="botLog" aria-live="polite"></div>
-    <div class="bot-quick" id="botQuick"></div>
-    <form class="bot-form" id="botForm" autocomplete="off">
-      <input id="botInput" type="text" placeholder="Digite sua dúvida..." aria-label="Sua dúvida" maxlength="200">
-      <button class="ib ib-send" aria-label="Enviar"><svg class="ico"><use href="#i-send"/></svg></button>
-    </form>
-  </div>
-  <div class="bot-peek" id="botPeek" hidden></div>
-  <button class="bot-fab" id="botFab" aria-label="Abrir assistente" aria-expanded="false">
-    <svg class="ico"><use href="#i-chat"/></svg><span class="bot-badge" id="botBadge" hidden>1</span>
-  </button>
-</div>
-
-<script src="/catalogo/itens.js?v=20261209a"></script>
-<script src="/catalogo/catalogo.js?v=20261209a"></script>
+<script src="/catalogo/itens.js?v=20261209c"></script>
+<script src="/catalogo/catalogo.js?v=20261209c"></script>
 </body>
 </html>
