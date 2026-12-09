@@ -151,6 +151,36 @@
   var C = catById(PAGE) || CATS[0];
   var OUTRA = CATS.filter(function (c) { return c.id !== C.id; })[0];
   var waGeral = "Olá! Vi o catálogo de " + C.nome.toLowerCase() + " da Master Soud e quero um orçamento. Meu carro é: ";
+  var VIT = C.vitrine ? C.itens.filter(function (it) { return it.tag === C.vitrine.tag; }) : [];
+  var GAL = C.itens.filter(function (it) { return VIT.indexOf(it) < 0; });
+
+  function cardHtml(it, i, big) {
+    return '<button class="item tilt' + (big ? " big" : "") + '" data-i="' + i + '" aria-label="Assistir: ' + esc(it.titulo) + '">' +
+      '<img src="' + esc(it.capa || it.src) + '" alt="" loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" width="432" height="768">' +
+      (it.tag ? '<span class="tag" data-t="' + esc(it.tag) + '">' + esc(it.tag) + "</span>" : "") +
+      '<span class="n">' + pad(i + 1) + "</span>" +
+      (it.tipo !== "foto" ? '<span class="play">' + ico("play") + "</span>" : "") +
+      '<span class="t">' + esc(it.titulo) + "</span></button>";
+  }
+
+  function renderVitrine() {
+    if (!VIT.length) return;
+    var v = C.vitrine;
+    var hb = $(".cta-row .btn-main");
+    if (hb) { hb.href = "#vitrine"; hb.lastChild.textContent = "Ver as capas"; }
+    $("#vitrine").hidden = false;
+    $("#vitEyebrow").textContent = v.eyebrow || "Em destaque";
+    $("#vitTitle").textContent = v.titulo;
+    $("#vitText").textContent = v.texto || "";
+    $("#vitSelos").innerHTML = '<li class="n">' + ico("play") + VIT.length + " vídeos</li>" + (v.selos || []).map(function (t) { return "<li>" + ico("check") + esc(t) + "</li>"; }).join("");
+    $("#vitWaTxt").textContent = "Quero a " + v.titulo.toLowerCase();
+    setWa($("#vitWa"), "Olá! Vi no catálogo a " + v.titulo.toLowerCase() + " e quero fazer no meu carro. Meu carro é: ", "catalogo_vitrine");
+    $("#vitHint").textContent = innerWidth < 820 ? "Arraste para o lado para ver todos · toque para assistir" : "Toque em um vídeo para assistir";
+    var r = $("#vitRail");
+    r.innerHTML = VIT.map(function (it, i) { return cardHtml(it, i, false); }).join("");
+    $$(".item", r).forEach(function (b) { b.addEventListener("click", function () { openLb(VIT, +b.getAttribute("data-i")); }); });
+    bindTilt(r); bindReveal(r, ".item");
+  }
 
   function renderHero() {
     $("#brandSub").textContent = "Catálogo · " + C.nome;
@@ -160,7 +190,8 @@
     $("#heroChips").innerHTML = '<li class="n">' + ico("play") + C.itens.length + " vídeos reais</li>" +
       (C.chips || []).map(function (t) { return "<li>" + ico("check") + esc(t) + "</li>"; }).join("");
     setWa($("#heroWa"), waGeral, "catalogo_hero");
-    heroStack(C.itens, function (i) { openLb(C.itens, i); });
+    var heroList = VIT.length ? VIT : C.itens;
+    heroStack(heroList, function (i) { openLb(heroList, i); });
     var mq = (C.marquee || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
     $("#marquee").innerHTML = mq + mq;
   }
@@ -168,11 +199,11 @@
   var filtro = "Todos";
   function renderFiltros() {
     var tags = {};
-    C.itens.forEach(function (it) { if (it.tag) tags[it.tag] = (tags[it.tag] || 0) + 1; });
+    GAL.forEach(function (it) { if (it.tag) tags[it.tag] = (tags[it.tag] || 0) + 1; });
     var keys = Object.keys(tags);
     var f = $("#filtros");
     if (keys.length < 2) { f.hidden = true; return; }
-    f.innerHTML = ['<button class="filtro" aria-pressed="true" data-f="Todos">Todos<em>' + C.itens.length + "</em></button>"].concat(keys.map(function (k) {
+    f.innerHTML = ['<button class="filtro" aria-pressed="true" data-f="Todos">Todos<em>' + GAL.length + "</em></button>"].concat(keys.map(function (k) {
       return '<button class="filtro" aria-pressed="false" data-f="' + esc(k) + '">' + esc(k) + "<em>" + tags[k] + "</em></button>";
     })).join("");
     $$(".filtro", f).forEach(function (b) {
@@ -184,20 +215,12 @@
       });
     });
   }
-  function lista() { return C.itens.filter(function (it) { return filtro === "Todos" || it.tag === filtro; }); }
+  function lista() { return GAL.filter(function (it) { return filtro === "Todos" || it.tag === filtro; }); }
   function renderGaleria() {
     var g = $("#galeria"), list = lista();
     $("#trabNote").textContent = "Toque em um vídeo para assistir. Arraste para o lado para ver o próximo.";
     if (!list.length) { g.innerHTML = '<div class="vazio">Novos trabalhos chegando em breve.</div>'; return; }
-    g.innerHTML = list.map(function (it, i) {
-      var big = i === 0 && list.length >= 5;
-      return '<button class="item tilt' + (big ? " big" : "") + '" data-i="' + i + '" aria-label="Assistir: ' + esc(it.titulo) + '">' +
-        '<img src="' + esc(it.capa || it.src) + '" alt="" loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" width="432" height="768">' +
-        (it.tag ? '<span class="tag" data-t="' + esc(it.tag) + '">' + esc(it.tag) + "</span>" : "") +
-        '<span class="n">' + pad(i + 1) + "</span>" +
-        (it.tipo !== "foto" ? '<span class="play">' + ico("play") + "</span>" : "") +
-        '<span class="t">' + esc(it.titulo) + "</span></button>";
-    }).join("");
+    g.innerHTML = list.map(function (it, i) { return cardHtml(it, i, i === 0 && list.length >= 5); }).join("");
     $$(".item", g).forEach(function (b) { b.addEventListener("click", function () { openLb(list, +b.getAttribute("data-i")); }); });
     bindTilt(g); bindReveal(g, ".item");
   }
@@ -328,7 +351,7 @@
         ]) + scrollBtn("trabalhos", "Ir para os vídeos");
       } },
     { id: "opcoes", k: isFilm ? ["opcao", "opcoes", "qual a diferenca", "diferenca", "profissional", "premium", "window", "windowblue", "tipos"] : ["opcao", "opcoes", "qual a diferenca", "diferenca", "semi", "sintetic", "couro", "premium", "legitimo", "tipos", "costura"],
-      a: function () { return (isFilm ? "Temos estas opções de película:" : "Temos dois tipos de capa:") + "<br><br>" + opcoesTxt(C) + "<br><br>" + scrollBtn("opcoes", "Ver as opções na página"); } },
+      a: function () { return (isFilm ? "Temos estas opções de película:" : "Temos dois tipos de capa:") + "<br><br>" + opcoesTxt(C) + "<br><br>" + (VIT.length ? scrollBtn("vitrine", "Ver vídeos da " + C.vitrine.titulo.toLowerCase()) + "<br>" : "") + scrollBtn("opcoes", "Ver as opções na página"); } },
     { id: "tom", k: ["g5", "g20", "g35", "tonalidade", "escura", "escuro", "clara", "claro", "transparente", "incolor", "qual pelicula", "qual escolher", "noite", "enxergar"],
       a: function () {
         return "Quanto menor o número, mais escura a película:" + ul((F.legenda || []).map(function (l) { return "<b>" + esc(l[0]) + "</b>: " + esc(l[1]); })) +
@@ -369,10 +392,15 @@
       a: function () { return "Por nada! 🙌 Quando quiser, é só mandar o modelo do carro no WhatsApp para agendar." + waBtn("Agendar agora", waGeral); } }
   ];
   if (!isFilm) INTENTS = INTENTS.filter(function (i) { return i.id !== "residencial"; });
+  if (VIT.length) INTENTS.push({ id: "semi", k: ["semissintetica", "semi sintetica", "semissintetico", "semi"],
+    a: function () {
+      var o = (C.opcoes || []).filter(function (x) { return /semi/i.test(x.nome); })[0];
+      return "<b>" + esc(C.vitrine.titulo) + "</b>: " + esc(C.vitrine.texto) + (o ? ul(o.itens.map(esc)) : "<br><br>") + scrollBtn("vitrine", "Ver os " + VIT.length + " vídeos em destaque");
+    } });
 
   var QUICK = isFilm
     ? [["Como usar o catálogo", "como"], ["Opções de película", "opcoes"], ["Qual tonalidade escolher?", "tom"], ["Garantia", "garantia"], ["Cuidados depois", "cuidados"], ["Valores", "preco"], ["Endereço e horário", "local"], ["Atende a domicílio?", "domicilio"], ["Falar com atendente", "humano"]]
-    : [["Como usar o catálogo", "como"], ["Diferença entre as capas", "opcoes"], ["Tempo de serviço", "tempo"], ["Durabilidade", "garantia"], ["Cuidados", "cuidados"], ["Valores", "preco"], ["Endereço e horário", "local"], ["Falar com atendente", "humano"]];
+    : [["Como usar o catálogo", "como"], ["Capa semissintética", "semi"], ["Diferença entre as capas", "opcoes"], ["Tempo de serviço", "tempo"], ["Durabilidade", "garantia"], ["Cuidados", "cuidados"], ["Valores", "preco"], ["Endereço e horário", "local"], ["Falar com atendente", "humano"]];
 
   function intentById(id) { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].id === id) return INTENTS[i]; }
   function match(text) {
@@ -382,6 +410,7 @@
       it.k.forEach(function (k) { var nk = norm(k); if (t.indexOf(nk.length <= 3 ? " " + nk + " " : nk) >= 0) s += nk.length > 6 ? 2 : 1; });
       if (it.id === "oi" || it.id === "obrigado") s *= .6;
       if (it.id === "preco") s *= 1.3; // pergunta de valor tem prioridade
+      if (it.id === "semi") s *= 1.4;
       if (s > score) { score = s; best = it; }
     });
     return best;
@@ -425,7 +454,7 @@
     bot.started = true;
     botSay("Olá! 👋 Seja bem-vindo ao catálogo de <b>" + esc(C.nome.toLowerCase()) + "</b> da Master Soud.", 400)
       .then(function () {
-        return botSay("Aqui estão <b>" + C.itens.length + " vídeos de trabalhos reais</b> feitos na nossa oficina. Toque em qualquer vídeo para assistir e arraste para o lado para ver o próximo. Mais abaixo você encontra as opções, " + (isFilm ? "as tonalidades, " : "") + "a garantia e os cuidados depois do serviço.", 1000);
+        return botSay("Aqui estão <b>" + C.itens.length + " vídeos de trabalhos reais</b> feitos na nossa oficina." + (VIT.length ? " Logo no topo estão em destaque os vídeos da <b>" + esc(C.vitrine.titulo.toLowerCase()) + "</b>." : "") + " Toque em qualquer vídeo para assistir e arraste para o lado para ver o próximo. Mais abaixo você encontra as opções, " + (isFilm ? "as tonalidades, " : "") + "a garantia e os cuidados depois do serviço.", 1000);
       })
       .then(function () { return botSay("Ficou com alguma dúvida? Toque num assunto abaixo ou escreva sua pergunta. 👇", 700); });
   }
@@ -474,14 +503,17 @@
   bot.peek.addEventListener("click", openBot);
 
   /* ---------- início ---------- */
-  renderSocial(); renderHero(); renderFiltros(); renderGaleria(); renderOpcoes(); renderTons(); renderResto(); renderQuick();
+  renderSocial(); renderHero(); renderVitrine(); renderFiltros(); renderGaleria(); renderOpcoes(); renderTons(); renderResto(); renderQuick();
   bindWa(document); bindTilt(document); bindReveal(document);
   autoPeek();
   function abrirDoHash() {
     var id = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (!id || !lb.hidden) return;
-    var i = C.itens.findIndex(function (it) { return idOf(it) === id; });
-    if (i >= 0) openLb(C.itens, i);
+    [VIT, GAL].some(function (L) {
+      var i = L.findIndex(function (it) { return idOf(it) === id; });
+      if (i >= 0) openLb(L, i);
+      return i >= 0;
+    });
   }
   abrirDoHash();
   addEventListener("hashchange", abrirDoHash);

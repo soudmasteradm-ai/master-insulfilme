@@ -88,6 +88,13 @@ window.CATALOGO = {
       chips: ["Costura à mão ou na máquina", "Couro legítimo", "Sob medida para o seu volante"],
       marquee: ["Costura à mão", "Couro legítimo", "Acabamento cromado", "Sob medida", "Volante descascado", "Volante gasto", "Durabilidade", "Pegada firme"],
       garantia: "A capa Premium em couro legítimo tem durabilidade média de 10 anos. Qualquer problema, é só chamar a gente.",
+      vitrine: {
+        tag: "Semissintética",
+        eyebrow: "Em destaque",
+        titulo: "Capa semissintética",
+        texto: "Costura feita à mão, capa embutida nas laterais e embaixo e acabamento cromado. Fica pronta em cerca de 30 minutos, sem tirar o volante do carro.",
+        selos: ["Costura à mão", "Acabamento cromado", "Pronta em ≈ 30 min"]
+      },
       opcoesTitulo: "Os dois tipos de capa",
       opcoes: [
         {
@@ -122,6 +129,16 @@ window.CATALOGO = {
         "Com o carro no sol, use protetor de para-brisa: o revestimento dura muito mais."
       ],
       itens: [
+        { tipo: "video", src: "/catalogo/midia/vol-semi-01.mp4", capa: "/catalogo/capas/vol-semi-01.webp", titulo: "Volkswagen com capa semissintética", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-02.mp4", capa: "/catalogo/capas/vol-semi-02.webp", titulo: "Chevrolet com capa semissintética", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-03.mp4", capa: "/catalogo/capas/vol-semi-03.webp", titulo: "Hyundai: costura feita à mão", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-04.mp4", capa: "/catalogo/capas/vol-semi-04.webp", titulo: "Toyota com capa semissintética", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-05.mp4", capa: "/catalogo/capas/vol-semi-05.webp", titulo: "Fiat com capa semissintética", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-06.mp4", capa: "/catalogo/capas/vol-semi-06.webp", titulo: "Ford com capa semissintética", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-07.mp4", capa: "/catalogo/capas/vol-semi-07.webp", titulo: "Fiat: acabamento cromado", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-08.mp4", capa: "/catalogo/capas/vol-semi-08.webp", titulo: "Hyundai: capa embutida nas laterais", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-09.mp4", capa: "/catalogo/capas/vol-semi-09.webp", titulo: "Hyundai: pegada firme e acabamento limpo", tag: "Semissintética" },
+        { tipo: "video", src: "/catalogo/midia/vol-semi-10.mp4", capa: "/catalogo/capas/vol-semi-10.webp", titulo: "Fiat: volante com cara de novo", tag: "Semissintética" },
         { tipo: "video", src: "/social/master-soud-anuncio-capa-volante.mp4", capa: "/catalogo/capas/master-soud-anuncio-capa-volante.webp", titulo: "Volante descascado? A gente resolve", tag: "Destaque" },
         { tipo: "video", src: "/social/ms-01-capa-volante-gol-g7.mp4", capa: "/catalogo/capas/ms-01-capa-volante-gol-g7.webp", titulo: "Gol G7: capa costurada à mão", tag: "Processo" },
         { tipo: "video", src: "/social/ms-12-capa-volante-recuperacao.mp4", capa: "/catalogo/capas/ms-12-capa-volante-recuperacao.webp", titulo: "Recuperação de volante, passo a passo", tag: "Antes e depois" },
