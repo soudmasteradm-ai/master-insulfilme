@@ -149,6 +149,7 @@
      PÁGINA DE CATEGORIA
      ========================================================= */
   var C = catById(PAGE) || CATS[0];
+  if (C.visual) document.body.classList.add("visual");
   var OUTRA = CATS.filter(function (c) { return c.id !== C.id; })[0];
   var waGeral = "Olá! Vi o catálogo de " + C.nome.toLowerCase() + " da Master Soud e quero um orçamento. Meu carro é: ";
   var VITS = (C.vitrines || (C.vitrine ? [C.vitrine] : [])).map(function (v, k) {
@@ -159,12 +160,26 @@
   function vitBy(re) { return VITS.filter(function (x) { return re.test(x.v.titulo + " " + x.v.tag); })[0]; }
 
   function cardHtml(it, i, big) {
-    return '<button class="item tilt' + (big ? " big" : "") + '" data-i="' + i + '" aria-label="Assistir: ' + esc(it.titulo) + '">' +
+    return '<button class="item tilt' + (big ? " big" : "") + (it.tipo === "foto" ? " foto" : "") + '" data-i="' + i + '" aria-label="Assistir: ' + esc(it.titulo) + '">' +
       '<img src="' + esc(it.capa || it.src) + '" alt="" loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" width="432" height="768">' +
       (it.tag ? '<span class="tag" data-t="' + esc(it.tag) + '">' + esc(it.tag) + "</span>" : "") +
       '<span class="n">' + pad(i + 1) + "</span>" +
       (it.tipo !== "foto" ? '<span class="play">' + ico("play") + "</span>" : "") +
       '<span class="t">' + esc(it.titulo) + "</span></button>";
+  }
+
+  // Em modo visual a vitrine vira uma grade sem buracos: o 1º trabalho fica grande
+  // quando isso fecha as linhas; senão todos ficam do mesmo tamanho.
+  function layoutRails() {
+    if (!C.visual) return;
+    var w = innerWidth, opts = w < 820 ? [2] : w < 1020 ? [3, 4] : [4, 5, 3];
+    $$(".vit-rail").forEach(function (r) {
+      var n = +r.getAttribute("data-n"), cols = opts[0], big = false, found = false;
+      opts.some(function (c) { if ((n + 3) % c === 0) { cols = c; big = true; found = true; } return found; });
+      if (!found) opts.some(function (c) { if (n % c === 0) { cols = c; found = true; } return found; });
+      r.style.setProperty("--cols", cols);
+      var first = $(".item", r); if (first) first.classList.toggle("big", big);
+    });
   }
 
   function renderVitrine() {
@@ -184,8 +199,10 @@
         (v.selos || []).map(function (t) { return "<li>" + ico("check") + esc(t) + "</li>"; }).join("") + "</ul></div>" +
         '<a class="btn btn-wa vit-wa" href="#">' + ico("wa") + "<span>Quero essa capa</span></a></div>" +
         '<p class="vit-hint">' + (innerWidth < 820 ? "Arraste para o lado para ver todos · toque para ampliar" : "Toque para ampliar") + "</p>" +
-        '<div class="vit-rail">' + x.items.map(function (it, i) { return cardHtml(it, i, false); }).join("") + "</div></div></section>";
+        '<div class="vit-rail" data-n="' + n + '">' + x.items.map(function (it, i) { return cardHtml(it, i, false); }).join("") + "</div></div></section>";
     }).join("");
+    layoutRails();
+    addEventListener("resize", layoutRails);
     VITS.forEach(function (x) {
       var sec = document.getElementById(x.id);
       setWa($(".vit-wa", sec), "Olá! Vi no catálogo a " + x.v.titulo.toLowerCase() + " e quero fazer no meu carro. Meu carro é: ", "catalogo_" + x.id);
